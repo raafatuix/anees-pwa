@@ -130,7 +130,7 @@ button:disabled{opacity:.4;cursor:default}
 </head>
 <body>
 <header class="top">
-  <a class="back" id="back" href="../?from=recite" aria-label="العودة إلى آنيس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+  <a class="back" id="back" href="../app/?from=recite" aria-label="العودة إلى آنيس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
   <div class="prog" aria-live="polite">
     <div class="prog-row"><button class="ptitle" id="ptitle" type="button" aria-haspopup="dialog" disabled><span id="ptxt">تسميع ورد اليوم</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><b id="ppct">0%</b></div>
     <div class="bar"><i id="pbar"></i></div>
@@ -631,7 +631,7 @@ button:disabled{opacity:.4;cursor:default}
       const st=lsGet('anees_quran_v2'), inWird=MushafLab.wirdFromAppState(st).some(w=>w.n===single);
       if(inWird){ const date=(st.todaySession&&st.todaySession.date)||'', m=lsGet(MARKS_KEY), prev=(m&&m.date===date&&Array.isArray(m.quarters))?m.quarters:[];
         lsSet(MARKS_KEY,{date,quarters:[...new Set([...prev,single])]}); }
-      sheet('تبارك الله فيك','أتممت تسميع الربع '+AR(single)+(inWird?'، وسُجّل في ورد اليوم.':'.'),'العودة إلى آنيس',()=>{ location.href='../?from=recite'; },'star');
+      sheet('تبارك الله فيك','أتممت تسميع الربع '+AR(single)+(inWird?'، وسُجّل في ورد اليوم.':'.'),'العودة إلى آنيس',()=>{ location.href='../app/?from=recite'; },'star');
       return;
     }
     if(free){
@@ -640,7 +640,7 @@ button:disabled{opacity:.4;cursor:default}
         const nx=free.to+1;
         sheet('أتممت حتى صفحة '+AR(free.to),'بارك الله فيك.'+note+' هل تريد أن تُكمل من صفحة '+AR(nx)+'؟','أكمل من صفحة '+AR(nx),()=>{ closeSheet(); openLoad(); startPages(nx); });
       } else {
-        sheet('تبارك الله فيك',(free.kind==='surah'?'أتممت تسميع سورة '+data.names[free.s]+'.':'أتممت التسميع حتى آخر المصحف.')+note,'العودة إلى آنيس',()=>{ location.href='../?from=recite'; },'star');
+        sheet('تبارك الله فيك',(free.kind==='surah'?'أتممت تسميع سورة '+data.names[free.s]+'.':'أتممت التسميع حتى آخر المصحف.')+note,'العودة إلى آنيس',()=>{ location.href='../app/?from=recite'; },'star');
       }
       return;
     }
@@ -653,7 +653,7 @@ button:disabled{opacity:.4;cursor:default}
     } else finished();
   }
   function finished(){
-    sheet('تبارك الله فيك','أتممت وردك اليوم. جعله الله في ميزان حسناتك.','العودة إلى الرئيسية',()=>{ location.href='../?from=recite'; },'star');
+    sheet('تبارك الله فيك','أتممت وردك اليوم. جعله الله في ميزان حسناتك.','العودة إلى الرئيسية',()=>{ location.href='../app/?from=recite'; },'star');
   }
 
   // ===== الغلط: خط أحمر + صوت خفيف =====
