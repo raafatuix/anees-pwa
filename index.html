@@ -42,7 +42,6 @@ img{display:block}
 /* ---------- top ---------- */
 #top{position:relative;background:var(--sage);padding:clamp(56px,10.5svh,112px) 20px 0;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;height:100svh;min-height:600px;max-height:1200px}
 .logo{display:block;flex:none}
-#top>.logo{position:absolute;top:32px;left:max(32px,(100vw - 1200px)/2);height:60px}
 h1{font-size:clamp(36px,4.3vw,64px);line-height:1.4}
 #top p{font-size:clamp(18px,1.5vw,21px);margin-top:8px;max-width:26em;text-wrap:balance}
 #top>:not(#fan,.logo,.book){position:relative;z-index:1}
@@ -210,9 +209,9 @@ footer{background:var(--page);min-height:max(100svh,600px);display:grid;grid-tem
 /* touch: one swipe, one section. With a mouse or a trackpad the script turns the pages. */
 @media(pointer:coarse) and (min-height:500px){html{scroll-snap-type:y mandatory}#top,#intro,.row,footer{scroll-snap-align:start;scroll-snap-stop:always}}
 @media(max-width:860px){
- #top{padding-top:clamp(76px,13svh,112px);min-height:560px}#top>.logo{top:18px;left:20px;height:46px}
+ #top{padding-top:clamp(48px,9svh,88px);min-height:560px}
  h1{font-size:clamp(29px,8.6vw,40px)}#top p{font-size:17px;margin-top:4px}.get{margin-top:18px}
- #fan{margin-top:clamp(30px,6svh,56px)}
+ #fan{margin-top:clamp(32px,7svh,64px)}
  footer{padding:0 20px;min-height:max(100svh,540px)}.close{padding:18px 0 14px}.close h2{font-size:clamp(23px,6.6vw,29px)}.close .get{margin-top:clamp(18px,3.4svh,40px)}
  .all{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:clamp(12px,2.4svh,26px) 24px;margin-top:clamp(26px,5.6svh,56px)}.all li{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:6px}
  .all .tile{width:clamp(62px,11svh,80px);height:auto;min-height:0;border-radius:20px}.all li .gem{display:none}.all li:nth-child(even) .gem{display:flex;inset:0 -24px 0 auto;width:24px;height:auto;flex-direction:column;gap:8px}.all .gem::before,.all .gem::after{width:1px;height:auto}
@@ -320,7 +319,6 @@ html.held{overflow:hidden}
 <main>
 <section id="top">
  <svg class="book" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="l0" d="M1 101V58C1 18.0 25.5 -6.0 50 -22C74.5 -6.0 99 18.0 99 58V101Z"/><path class="l1" d="M8.5 101V64C8.5 28.0 29.2 6.4 50 -8C70.8 6.4 91.5 28.0 91.5 64V101Z"/><path class="l2" d="M16 101V70C16 38.0 33.0 18.8 50 6C67.0 18.8 84 38.0 84 70V101Z"/></svg>
- <svg class="logo" viewBox="26.82 19.45 65.18 80.9" role="img" aria-label="آنيس"><g id="lk-m"><circle cx="58.04" cy="29.27" r="9.818" fill="#df713b"/><path transform="translate(29.376 45.276)" d="M53.2056 30.436C50.7526 28.718 47.5616 27.81 44.4926 27.11C41.2876 26.38 38.3176 25.868 36.5026 25.043C33.6296 23.606 31.8466 21.4 30.5016 18.654C29.0766 15.861 28.1996 12.885 26.6966 9.327C25.2366 5.89 24.0076 3.559 22.7696 2.086C21.5236 0.592 20.2946 0 18.8426 0C14.9156 0 11.4786 3.068 8.65562 7.486C5.83462 11.902 3.62062 17.667 2.15162 23.073C0.187621 30.435 -0.549379 37.799 0.433621 43.322C0.924621 46.087 1.84362 48.388 3.25562 49.996C4.66762 51.607 6.56962 52.527 9.02462 52.527C11.4786 52.527 14.3016 51.545 17.4006 50.08C20.4996 48.615 23.8746 46.667 27.4336 44.734C34.5456 40.871 42.3936 37.07 50.2406 37.309C56.5926 37.309 60.0786 40.393 60.0786 44.672C60.0786 49.61 56.1516 52.527 51.2426 52.527H33.0786" fill="none" stroke="#4a4a41" stroke-width="5.105" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
  <h1>رفيقك في مراجعة القرآن</h1>
  <p>ورد يومي من محفوظك، وتسميع وحدك أو مع رفيق</p>
  <div class="get"><button type="button" class="btn1 open">أخبرني عندما يكون جاهز</button></div>
