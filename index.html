@@ -24,9 +24,12 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
 @font-face{font-family:Thmanyah;src:url(site/fonts/thmanyah-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Thmanyah;src:url(site/fonts/thmanyah-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Thmanyah;src:url(site/fonts/thmanyah-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Q24;src:url(site/fonts/Q24-305.woff2)}
+@font-face{font-family:Q1;src:url(site/fonts/Q1-305.woff2)}
+@font-face{font-family:QS;src:url(site/fonts/QS-305.woff2)}
 /* Anees identity (tokens.css of the design system): cream ground, soft green top, one deep green section, black buttons.
    Flat: no gradients, no shadows, no tilted phones. Orange lives only in the logo, the feature drawings and the app's screens. */
-:root{color-scheme:light;--page:#fbfaf7;--sage:#e4ebdf;--green:#426347;--ink:#20211f;--ink2:#5a5b52;--line:#4a4a41;--ease:cubic-bezier(.22,1,.36,1)}
+:root{color-scheme:light;--page:#fbfaf7;--sage:#e4ebdf;--green:#426347;--ink:#20211f;--ink2:#5a5b52;--line:#4a4a41;--mistake:#a33d36;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
 body{margin:0;font:400 19px/1.8 Thmanyah,"Noto Naskh Arabic",serif;color:var(--ink);overflow-x:clip;background:var(--page)}
 h1,h2,h3,p{margin:0;font-weight:500;text-wrap:balance}
@@ -77,12 +80,22 @@ h1{font-size:clamp(40px,5.6vw,82px);line-height:1.35;margin-top:28px}
 .count{position:absolute;right:calc(var(--u)*35);left:calc(var(--u)*35);top:calc(var(--u)*164);height:calc(var(--u)*50);background:#fff;font-weight:700;font-size:calc(var(--u)*20.5);line-height:calc(var(--u)*36)}
 .count i{position:absolute;inset:auto 0 calc(var(--u)*1);height:calc(var(--u)*6);border-radius:9px;background:#eeebe4;overflow:hidden}
 .count i::before{content:"";position:absolute;inset:0;border-radius:9px;background:var(--green);transform-origin:right;transform:scaleX(var(--v,0));transition:transform .6s var(--ease)}
-/* hidden page */
-.w{position:absolute;height:calc(var(--u)*36);background:#fff;transition:opacity .45s}
-.w i{position:absolute;inset:27% 2.5px 27%;border-radius:99px;background:#eeebe4}
-.w.now i{background:#d3dfcd}
-.w.on{opacity:0}
-.mic{position:absolute;bottom:calc(var(--u)*40);left:50%;width:calc(var(--u)*64);aspect-ratio:1;translate:-50%;border-radius:50%;background:#df713b;display:grid;place-items:center}
+/* hidden page: page 305 in its own Mushaf font, glyphs from the app's data */
+.mh{position:absolute;right:calc(var(--u)*21);top:calc(var(--u)*72);font-size:calc(var(--u)*13.7);line-height:1.5;color:var(--line)}
+.mh b{display:block;font-weight:500;font-size:calc(var(--u)*17);line-height:1.4;color:var(--ink)}
+.card{position:absolute;left:calc(var(--u)*19.5);top:calc(var(--u)*126);width:calc(var(--u)*351);height:calc(var(--u)*592);padding:calc(var(--u)*17) calc(var(--u)*13);background:#fff;border-radius:calc(var(--u)*17);color:var(--ink)}
+.pg{position:relative}
+.ln{height:calc(var(--u)*37.2);display:flex;justify-content:space-between;align-items:center;font:400 calc(var(--u)*19.8)/1.88 Q24;white-space:nowrap}
+.ln.bs{justify-content:center;gap:calc(var(--u)*5);font-family:Q1}
+.ln span{position:relative;display:block}
+.sf{height:calc(var(--u)*37.2);padding:calc(var(--u)*3) 0}.sf div{height:100%;border:1px solid var(--ink);display:grid;place-items:center}
+.sf b{font:400 calc(var(--u)*20.5)/1.3 QS}
+.w b{font-weight:400;opacity:0;transition:opacity .2s}
+.w i{position:absolute;inset:31% calc(var(--u)*1.6) 31%;background:#efece6;border-radius:calc(var(--u)*4);transition:opacity .2s,background .2s}
+.w.on b{opacity:1}.w.on i{opacity:0}
+.w.bad i{background:var(--mistake)}.w.bad b{color:var(--mistake)}
+.at{position:absolute;left:0;top:0;width:calc(var(--u)*6);height:calc(var(--u)*6);margin:calc(var(--u)*-3);border-radius:50%;background:#df713b;transition:transform .32s cubic-bezier(.65,0,.35,1)}
+.mic{position:absolute;bottom:calc(var(--u)*34);left:50%;width:calc(var(--u)*64);aspect-ratio:1;translate:-50%;border-radius:50%;background:#df713b;display:grid;place-items:center}
 .mic svg{width:44%;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round}
 
 /* ---------- how it works ---------- */
@@ -168,7 +181,7 @@ footer p{font-size:16px;margin-top:16px}
   </div>
   <div><div id="stage" aria-hidden="true">
    <div class="phone"><div class="screen"><div class="scroll" id="wird"><img src="site/wird0.webp" alt=""><div class="count"><span></span><i></i></div></div><div class="bar" style="background-image:url(site/wird0.webp)"></div><div class="dock" style="background-image:url(site/wird0.webp)"></div><div class="dock b" style="background-image:url(site/wird1.webp)"></div><div class="isle"></div></div></div>
-   <div class="phone"><div class="screen" id="page"><img src="site/mushaf.webp" alt="" width="100%"><div class="isle"></div><div class="mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></div></div></div>
+   <div class="phone"><div class="screen" id="page"><div class="bar" style="background-image:url(site/mushaf.webp)"></div><div class="mh"><b>مريم</b>جزء 16 · حزب 31 · صفحة 305</div><div class="card"><div class="pg" lang="ar"><div class="sf"><div><b></b></div></div><div class="ln bs"><span></span><span></span><span></span><span></span></div><div class="ln"><span class="w"><b></b><i></i></span><span></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span></span><span class="w"><b></b><i></i></span></div><div class="ln"><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span></div><div class="ln"><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span></span></div><div class="ln"><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span></div><div class="ln"><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span></div><div class="ln"><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span></div><div class="ln"><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span></span></div><div class="ln"><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span></div><div class="ln"><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span></div><div class="ln"><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span></div><div class="ln"><span class="w"><b></b><i></i></span><span></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span></div><div class="ln"><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span></div><div class="ln"><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span class="w"><b></b><i></i></span><span></span></div><div class="at"></div></div></div><div class="isle"></div><div class="mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></div></div></div>
    <div class="phone"><div class="screen"><div class="scroll" id="errs"><img src="site/details.webp" alt=""></div><div class="bar" style="background-image:url(site/details.webp)"></div><div class="isle"></div></div></div>
   </div></div>
  </div>
@@ -189,7 +202,6 @@ footer p{font-size:16px;margin-top:16px}
  <p>© 2026 آنيــس. جميع الحقوق محفوظة</p>
 </footer>
 <svg width="0" height="0" style="position:absolute"><defs><g id="mark"><circle cx="46.8" cy="14.7" r="14.7" fill="#df713b"/><path transform="translate(0 34.9)" fill="var(--line,#4a4a41)" d="M 90.12 70.84 C 90.12 68.9 89.42 67.25 87.98 66.03 C 86.47 64.76 83.77 63.62 79.22 63.62 C 79.18 63.62 79.14 63.62 79.1 63.62 C 68.48 63.29 57.55 68.46 46.81 74.3 C 41.6 77.12 36.34 80.15 31.57 82.41 C 26.83 84.65 21.94 86.45 17.36 86.45 C 12.6 86.45 8.69 84.6 5.83 81.35 C 3.09 78.22 1.51 74.01 0.71 69.48 C -0.9 60.43 0.34 48.78 3.36 37.45 L 3.36 37.43 C 5.63 29.12 9.07 20.07 13.59 13 C 17.96 6.15 24.11 0 32.09 0 C 35.68 0 38.52 1.63 40.92 4.51 C 43.15 7.18 45.17 11.13 47.39 16.31 C 48.54 18.98 49.49 21.56 50.37 23.86 C 51.27 26.21 52.09 28.26 53.01 30.1 C 54.78 33.65 56.84 36.2 60.24 37.92 C 61.35 38.41 62.87 38.85 64.84 39.32 C 67 39.82 68.84 40.17 71.42 40.76 C 76.04 41.82 81.49 43.3 85.83 46.35 C 87.57 47.56 87.99 49.95 86.77 51.68 C 85.56 53.41 83.17 53.83 81.44 52.62 C 78.43 50.51 74.29 49.27 69.72 48.23 C 67.69 47.77 65.02 47.22 63.09 46.77 C 61 46.28 58.86 45.7 57.03 44.88 C 56.98 44.85 56.94 44.83 56.89 44.81 C 51.5 42.11 48.41 38.04 46.16 33.52 C 45.05 31.31 44.12 28.95 43.22 26.6 C 42.3 24.2 41.42 21.82 40.35 19.33 C 38.16 14.2 36.5 11.16 35.04 9.41 C 33.76 7.87 32.93 7.66 32.09 7.66 C 28.29 7.66 24.13 10.71 20.04 17.12 C 16.09 23.3 12.91 31.54 10.76 39.42 C 7.89 50.19 6.91 60.62 8.25 68.14 C 8.92 71.9 10.1 74.6 11.59 76.3 C 12.97 77.87 14.77 78.79 17.36 78.79 C 20.15 78.79 23.73 77.64 28.29 75.49 C 32.81 73.35 37.68 70.54 43.15 67.57 C 53.74 61.81 66.35 55.58 79.28 55.96 C 85.01 55.97 89.65 57.41 92.92 60.18 C 96.26 63.01 97.78 66.89 97.78 70.84 C 97.78 75.63 95.82 79.65 92.55 82.41 C 89.35 85.12 85.11 86.45 80.69 86.45 L 53.45 86.45 C 51.33 86.45 49.62 84.73 49.62 82.62 C 49.62 80.51 51.33 78.79 53.45 78.79 L 80.69 78.79 C 83.63 78.79 86.02 77.91 87.61 76.57 C 89.13 75.28 90.12 73.41 90.12 70.84 Z"/></g></defs></svg>
-<script src="site/words.js"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -200,14 +212,33 @@ $$('.get').forEach(g=>g.innerHTML=[[APPLE,'App Store'],[PLAY,'Google Play']].map
 // finished rows of the daily portion: [top in screen units, height, appears after how many rows]
 const ROWS=[[311.5,65.5,1],[383.6,65.5,2],[455.7,65.5,3],[527.8,65.5,4],[275,26,4],[675.5,65.5,5],[747.6,65.5,6],[639,26,5]];
 $('#wird').insertAdjacentHTML('beforeend',ROWS.map(([y,h])=>`<div class="slice" style="top:calc(var(--u)*${y});height:calc(var(--u)*${h});background-position:0 calc(var(--u)*${-y})"></div>`).join(''));
-$('#page>img').insertAdjacentHTML('afterend',WORDS.map(([y,...l])=>l.map(([x,w])=>`<div class="w" style="left:calc(var(--u)*${x-2.5});top:calc(var(--u)*${y});width:calc(var(--u)*${w+5})"><i></i></div>`).join('')).join(''));
 
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t, out=t=>1-(1-t)**3;
 const slices=$$('.slice'), words=$$('.w'), docks=$$('.dock'), count=$('.count');
+// the hidden page plays by itself while its step is on screen, as in the reel:
+// words appear at reading speed, one is wrong (red place), the right word shows in red, then reading goes on
+const WRONG=15, LAST=34, at=$('.at'), pageBox=$('.pg');
+let playing=0, step=-1, turn=0;
+const mark=i=>{const w=words[i];at.style.transform=`translate(${w.offsetLeft+w.offsetWidth/2}px,${w.offsetTop+w.offsetHeight*1.08}px)`};
+const read=()=>{
+ step++;
+ const i=step<=WRONG?step:step-1, wrong=step===WRONG, fixed=step===WRONG+1;
+ if(wrong){mark(WRONG);words[WRONG].classList.add('bad')}
+ else if(fixed){words[WRONG].classList.add('on')}
+ else{mark(i);words[i].classList.add('on')}
+ if(i<LAST)turn=setTimeout(read,wrong?1500:fixed?900:step===WRONG-1?650:340);
+};
+const play=v=>{
+ if(v===playing)return;playing=v;clearTimeout(turn);
+ if(!v){turn=setTimeout(()=>{step=-1;words.forEach(w=>w.classList.remove('on','bad'));mark(0)},600);return}
+ step=-1;words.forEach(w=>w.classList.remove('on','bad'));mark(0);
+ if(calm.matches){words.forEach((w,i)=>w.classList.toggle('on',i<=LAST));words[WRONG].classList.add('bad');mark(LAST);return}
+ turn=setTimeout(read,900);
+};
 // each scene gets p: 0 when its step arrives, 1 when it is about to leave
 const SCENES=[
  p=>{const n=Math.round(cl(p*1.35)*6);slices.forEach((s,i)=>s.classList.toggle('on',n>=ROWS[i][2]));$('span',count).textContent=`${n} من 14 صفحة`;count.style.setProperty('--v',n/14);docks[1].classList.toggle('on',n>0);$('#wird').style.transform=`translateY(${small.matches?0:-cl((p-.6)/.3)*6.4}%)`},
- p=>{const r=Math.floor(p*words.length*.8);words.forEach((w,i)=>{w.classList.toggle('on',i<r);w.classList.toggle('now',i===r)})},
+ ()=>{},
  p=>{$('#errs').style.transform=`translateY(${-cl((p-.4)/.6)*30}%)`},
  p=>{$('#mate').style.transform=`translateY(${-cl((p-.58)/.42)*28}%)`}
 ];
@@ -229,10 +260,11 @@ function frame(now){
   const range=small.matches?H*.45:b.height*.5;SCENES[i](still?.7:cl(.5-c/(2*range)+(small.matches?.1:0)))
  });
  phones.forEach((p,i)=>p.classList.toggle('on',i===best));
+ const seen=words[0].getBoundingClientRect().top;play(small.matches?+(seen<H*.8&&seen>-H*.35):+(best===1&&near<H*.55));
  if(move)requestAnimationFrame(frame);else on=0;
 }
 const go=()=>{if(!on){on=1;requestAnimationFrame(frame)}};
-addEventListener('scroll',go,{passive:true});addEventListener('resize',go);addEventListener('load',go);calm.addEventListener('change',go);small.addEventListener('change',place);
+addEventListener('scroll',go,{passive:true});addEventListener('resize',go);addEventListener('resize',()=>{if(step>=0)mark(Math.min(step<=WRONG?step:step-1,LAST))});addEventListener('load',go);calm.addEventListener('change',go);small.addEventListener('change',place);
 place();
 
 // people who already review on the web version get a way back to it
