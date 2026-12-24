@@ -44,11 +44,12 @@ img{display:block}
 .logo{height:76px;display:block;flex:none}
 h1{font-size:clamp(40px,5.6vw,82px);line-height:1.35;margin-top:28px}
 #top p{font-size:clamp(18px,1.55vw,22px);margin-top:12px;max-width:26em;text-wrap:balance}
-.get{display:flex;gap:10px;justify-content:center;margin-top:30px}
-.get a{display:flex;align-items:center;gap:11px;background:var(--ink);color:var(--page);border-radius:16px;padding:8px 18px;text-align:start;white-space:nowrap;cursor:default}
-.get svg{width:25px;height:25px;fill:currentColor;flex:none}
-.get small{display:block;font-size:14px;line-height:1.35}
-.get b{display:block;font:600 17px/1.25 system-ui,sans-serif;direction:ltr;text-align:right}
+.get{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.btn1{font:500 19px/1.4 Thmanyah,serif;border:0;border-radius:99px;min-height:58px;padding:10px 30px 12px;color:#fff;background:var(--green);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.btn1.k{background:var(--ink)}
+@media(hover:hover){.btn1:hover{background:#37533b}.btn1.k:hover{background:#383a36}}
+.btn1:active{transform:scale(.98)}
+:is(.btn1,#soon button,#soon a):focus-visible{outline:2px solid var(--green);outline-offset:3px}
 #fan{--w:300px;position:relative;width:calc(100% + 40px);flex:1;min-height:0;margin-top:clamp(20px,4vh,56px);overflow:hidden}
 #fan .phone{position:absolute;left:50%;top:0;margin-left:calc(var(--w)*-.518)}
 #top>*:not(#fan){animation:show .7s var(--ease) .45s both}
@@ -139,13 +140,13 @@ h3{font-size:clamp(32px,3.5vw,54px);line-height:1.4}
 /* the session: two people, and rings that follow the voice */
 .ses{background:url(site/session.webp) 0 0/100% 100%}
 .ses>*{position:absolute}
-.ring{left:0;top:0;width:calc(var(--u)*var(--d));height:calc(var(--u)*var(--d));margin:calc(var(--u)*var(--d)/-2);border-radius:50%;border:1.5px solid #fff;background:#ffffff59;translate:calc(var(--u)*var(--x,195)) calc(var(--u)*var(--y,308));scale:calc(1 + var(--lv,0)*var(--k));transition:translate .8s var(--ease),scale .16s ease-out,background .5s}
+.ring{left:0;top:0;width:calc(var(--u)*var(--d));height:calc(var(--u)*var(--d));margin:calc(var(--u)*var(--d)/-2);border-radius:50%;border:1.5px solid #fff;opacity:.75;translate:calc(var(--u)*var(--x,195)) calc(var(--u)*var(--y,308));scale:calc(1 + var(--lv,0)*var(--k));transition:translate .8s var(--ease),scale .16s ease-out,background .5s}
 .ses.talk .ring{background:#4263470d}
 .who{left:0;top:0;width:calc(var(--u)*91);height:calc(var(--u)*91);margin:calc(var(--u)*-45.5);border-radius:50%;background:#fff;border:calc(var(--u)*1.5) solid var(--ink);padding:calc(var(--u)*4);translate:calc(var(--u)*var(--x)) calc(var(--u)*var(--y));transition:translate .8s var(--ease),scale .8s var(--ease),opacity .5s,border-color .4s}
 .who.on{border-color:var(--green)}.who img{width:100%;height:100%}
 .nm{left:0;right:0;text-align:center;font-weight:500;font-size:calc(var(--u)*16);line-height:calc(var(--u)*28);color:var(--ink)}
 .nm.c{left:calc(var(--u)*195);right:auto;width:calc(var(--u)*131)}.nm.m{left:calc(var(--u)*64);right:auto;width:calc(var(--u)*131)}
-.tag{left:calc(var(--u)*223.5);top:calc(var(--u)*210);width:calc(var(--u)*74);height:calc(var(--u)*32);border-radius:99px;background:#df713b;color:#fff;font-size:calc(var(--u)*14);line-height:calc(var(--u)*31);text-align:center}
+.tag{transition:translate .6s var(--ease);left:calc(var(--u)*223.5);top:calc(var(--u)*210);width:calc(var(--u)*74);height:calc(var(--u)*32);border-radius:99px;background:#df713b;color:#fff;font-size:calc(var(--u)*14);line-height:calc(var(--u)*31);text-align:center}
 .sc{inset:0;opacity:0;transition:opacity .45s}.sc>*{position:absolute}
 .ses[data-s="0"] .s0,.ses[data-s="1"] .s1,.ses[data-s="2"] .s2{opacity:1}
 .sc .h{inset-inline:calc(var(--u)*16);text-align:center;font-weight:500;font-size:calc(var(--u)*20);line-height:calc(var(--u)*32)}
@@ -186,8 +187,8 @@ footer p{font-size:16px;margin-top:16px}
 @media(max-width:860px){
  #top{padding-top:28px;min-height:560px}h1{margin-top:18px}
  .logo{height:60px}.get{margin-top:22px}
- #fan{--w:clamp(226px,30vw,258px)}
- .get a{padding:8px 14px;gap:9px}
+ #fan{--w:clamp(226px,max(30vw,31svh),258px)}
+ .get{gap:10px}.btn1{font-size:17px;min-height:54px;padding:8px 20px 10px}
  #intro{padding:28px 20px}
  h2{font-size:30px}.intro p{font-size:17px;margin-top:2px}
  .cards{grid-template-columns:minmax(0,1fr);gap:0;margin-top:22px}
@@ -212,7 +213,69 @@ footer p{font-size:16px;margin-top:16px}
  #mate .why{scroll-snap-align:start;scroll-snap-stop:always;min-height:min(100svh,760px);align-content:center;gap:28px;order:2;margin:0;padding:44px 20px;text-align:start}
  .why li{grid-template-columns:64px 1fr;gap:16px}
 }
-@media(max-width:350px){.get{gap:8px}.get a{padding:8px 11px;gap:7px}.get svg{width:21px;height:21px}.get b{font-size:15px}}
+@media(max-width:385px){.get .btn1{font-size:16px;padding-inline:16px}.get{gap:8px}}@media(max-width:350px){.get .btn1{font-size:14.5px;padding-inline:12px}}
+/* ---------- "tell me when it is ready" ---------- */
+html.held{overflow:hidden}
+#soon{width:min(75vw,1120px);height:min(84svh,720px);max-width:none;max-height:none;padding:0;border:0;border-radius:32px;background:var(--page);color:var(--ink);overflow:hidden}
+#soon[open]{display:grid;grid-template-columns:1fr 1fr}
+#soon::backdrop{background:#20211f8c}
+.motion #soon[open]{animation:up .5s var(--ease)}.motion #soon[open]::backdrop{animation:show .3s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.talk1{display:flex;flex-direction:column;padding:20px clamp(24px,3vw,44px) 22px;overflow:auto;min-height:0}
+.x{align-self:flex-start;flex:none;width:48px;height:48px;margin-inline-start:-12px;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.x svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#soon h2{font-size:clamp(27px,2.3vw,34px);line-height:1.4;margin-top:4px}
+#soon p{font-size:17px;line-height:1.7}
+#soon form{display:grid;gap:14px;margin-top:18px}
+#soon fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#soon legend{padding:0;margin-bottom:6px}#soon legend,.fld span{font-size:16px;font-weight:500;line-height:1.6}
+.dev{position:relative;display:flex;align-items:center;gap:10px;min-height:54px;padding:6px 14px;border:1px solid #dfddd7;border-radius:16px;background:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+.dev input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.dev svg{width:22px;height:22px;fill:var(--line);flex:none}.dev b{font:500 16px/1.4 system-ui,sans-serif;direction:ltr}
+.dev i{margin-inline-start:auto;width:22px;height:22px;border-radius:7px;border:1.5px solid #c9c6bd;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.dev i svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dev:has(:checked){background:var(--sage);border-color:var(--green)}.dev:has(:checked) i{background:var(--green);border-color:var(--green)}
+.dev:has(:focus-visible){outline:2px solid var(--green);outline-offset:2px}
+.fld{display:block}
+.fld input{display:block;width:100%;height:54px;margin-top:4px;padding:0 16px;border:1px solid #dfddd7;border-radius:16px;background:#fff;color:var(--ink);font:400 17px/1.5 Thmanyah,serif;transition:border-color .2s}
+.fld input[type=email]{direction:ltr;text-align:left;font-family:system-ui,sans-serif;font-size:16px}
+.fld input:focus{outline:2px solid var(--green);outline-offset:-1px;border-color:var(--green)}
+.trap{position:absolute;left:-9999px}
+#send{justify-content:center;width:100%;margin-top:4px}
+#send:disabled{background:#efece6;color:#77766c;cursor:not-allowed;transform:none}
+#soon .bad1{font-size:15px;color:var(--mistake)}#soon .bad1:empty{display:none}
+.or{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:20px}.or::before,.or::after{content:"";flex:1;height:1px;background:#dfddd7}.or svg{width:12px;fill:#df713b;flex:none}
+#soon .social{margin-top:8px;justify-content:center}
+.ok{display:none;margin:auto 0;text-align:center;justify-items:center}
+.ok>svg{width:76px;padding:22px;border-radius:50%;background:var(--sage);fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;box-sizing:border-box}
+#soon .ok h2{margin-top:18px}.ok bdi{color:var(--ink);font:500 16px system-ui,sans-serif;overflow-wrap:anywhere}
+#soon.sent :is(form,.ask){display:none}#soon.sent .ok{display:grid}#soon.sent .or{margin-top:0}
+/* the poster: one phone, two pieces of the app, a line of words */
+.poster{position:relative;overflow:hidden;background:var(--green);color:var(--page);text-align:center;--w:min(24vw,330px,42svh)}
+.poster strong{display:block;font-weight:500;font-size:clamp(26px,2.5vw,38px);line-height:1.45;margin-top:clamp(28px,5.4vh,48px)}
+.poster small{display:block;font-size:17px;line-height:1.6;color:#d5dfd0}
+.poster .phone{position:absolute;left:50%;top:clamp(140px,24svh,190px);margin-left:calc(var(--w)*-.518)}
+.bit{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:18px;padding:10px 14px;font-size:15px;line-height:1.5;font-weight:500;text-align:start;white-space:nowrap}
+.bit small{font-size:13.5px;color:var(--ink2);font-weight:400}
+.bit i{width:32px;height:32px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}.bit i svg{width:15px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.bit{border:1px solid #dfddd7}.bit.p{right:6%;bottom:7%}.bit.q{left:6%;bottom:36%;padding:8px 12px}
+.bit.q img{width:38px;height:38px}.bit.q img+img{margin-inline-start:-20px;border:2px solid #fff;border-radius:50%;box-sizing:content-box}
+.motion #soon[open] .poster .phone{animation:rise1 .9s var(--ease) .1s both}.motion #soon[open] .bit{animation:up .7s var(--ease) .55s both}.motion #soon[open] .bit.q{animation-delay:.72s}
+@keyframes rise1{from{transform:translateY(120px)}}
+@media(hover:hover){.x:hover{background:#efece6}.dev:hover{border-color:var(--green)}}
+@media(max-width:1100px) and (min-width:861px){#soon{width:88vw}.bit.q{display:none}}
+@media(max-width:860px){
+ #soon{width:100%;height:fit-content;max-height:94dvh;margin:auto 0 0;border-radius:28px 28px 0 0;overflow:auto}
+ #soon[open]{display:flex;flex-direction:column}.poster{order:-1;flex:none}
+ .talk1{padding:10px 20px 18px;overflow:visible}.x{position:absolute;top:10px;right:10px;margin:0;z-index:2;color:var(--page)}
+ .poster{height:clamp(112px,calc(94dvh - 560px),230px);--w:190px;display:grid;align-content:start}
+ .poster strong{font-size:23px;margin-top:20px}.poster small{font-size:15px}.poster .phone{top:104px}.bit{display:none}
+ .talk1{min-height:0}#soon h2{font-size:23px;margin-top:6px}#soon p{font-size:16px}#soon form{gap:10px;margin-top:10px}
+ .or{padding-top:14px}#soon .social{margin-top:2px}
+ .fld input,.dev{height:50px;min-height:50px}.ok{padding:28px 0}
+}
+@media(min-width:861px) and (max-height:780px){#soon{height:92svh}.talk1{padding:10px 32px 10px}#soon h2{font-size:25px;margin-top:-6px}#soon p{font-size:16px}#soon form{gap:9px;margin-top:8px}#soon legend{margin-bottom:2px}.fld input,.dev{height:46px;min-height:46px}.fld input{margin-top:0}#send{min-height:50px;padding-block:6px 8px}.or{padding-top:10px}#soon .social{margin-top:0}}
+@media(max-width:860px) and (max-height:700px){.poster small{display:none}.poster{height:76px}.poster .phone{display:none}.poster strong{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -225,7 +288,7 @@ footer p{font-size:16px;margin-top:16px}
  <svg class="logo" viewBox="241.8 188.2 566.4 183.6" role="img" aria-label="آنيس"><g class="m" id="lk-m"><g transform="translate(181 144.17) scale(2.2674)"><circle cx="58.04" cy="29.27" r="9.818" fill="#df713b"/><path transform="translate(29.376 45.276)" d="M53.2056 30.436C50.7526 28.718 47.5616 27.81 44.4926 27.11C41.2876 26.38 38.3176 25.868 36.5026 25.043C33.6296 23.606 31.8466 21.4 30.5016 18.654C29.0766 15.861 28.1996 12.885 26.6966 9.327C25.2366 5.89 24.0076 3.559 22.7696 2.086C21.5236 0.592 20.2946 0 18.8426 0C14.9156 0 11.4786 3.068 8.65562 7.486C5.83462 11.902 3.62062 17.667 2.15162 23.073C0.187621 30.435 -0.549379 37.799 0.433621 43.322C0.924621 46.087 1.84362 48.388 3.25562 49.996C4.66762 51.607 6.56962 52.527 9.02462 52.527C11.4786 52.527 14.3016 51.545 17.4006 50.08C20.4996 48.615 23.8746 46.667 27.4336 44.734C34.5456 40.871 42.3936 37.07 50.2406 37.309C56.5926 37.309 60.0786 40.393 60.0786 44.672C60.0786 49.61 56.1516 52.527 51.2426 52.527H33.0786" fill="none" stroke="#4a4a41" stroke-width="5.105" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="t" id="lk-t"><g fill="#4a4a41"><path transform="translate(767.1103 195)" d="M27.3715 26.0029 L34.6706 55.0471 L28.8921 61.7379 L28.8921 92.759 C28.8921 98.0812 28.1318 103.403 26.6112 108.422 L19.7683 132.448 L16.8791 132.448 L12.1651 41.5134 L24.4823 26.0029 L27.3715 26.0029 Z M0 14.1419 L6.99494 5.01811 C8.97177 2.43302 10.9486 1.52064 13.0775 1.52064 C18.5518 1.52064 24.4823 7.90732 29.8045 7.90732 C33.4541 7.90732 36.1912 5.17017 39.0804 0 L41.0573 1.21651 C37.1036 13.2296 33.6061 18.7039 27.2194 18.7039 C21.1369 18.7039 13.0775 12.1651 8.66764 12.1651 L1.52065 15.8146 L0 14.1419 Z"/><path transform="translate(722.589 215.3701)" d="M0 109.638 L0 92.1507 C0 87.2847 2.58508 84.6996 7.45112 84.6996 C16.2708 84.6996 26.155 83.6351 34.2144 81.9624 C31.021 76.7923 23.874 68.4287 17.1832 62.0421 L26.3071 40.2969 L28.8921 40.2969 C29.1963 40.6011 29.3483 40.9052 29.5004 41.0572 L41.9696 59.457 L38.6242 67.2122 C38.7763 72.9907 37.7118 78.7691 35.583 84.6996 L29.0442 102.187 C20.5286 106.901 9.58003 109.638 0 109.638 Z M33.6061 15.5105 L20.3766 28.7401 L6.99494 15.3585 L6.99494 13.3816 L20.3766 0 L33.6061 13.2296 C33.7582 13.3816 33.7582 15.3585 33.6061 15.5105 Z"/><path transform="translate(581.6519 274.522)" d="M0 47.2919 L0 23.874 L7.75526 23.874 C17.6394 28.8921 34.9747 30.869 53.5265 30.869 C74.2072 30.869 98.9936 28.8921 118.914 22.2013 C119.218 19.4642 119.674 16.727 120.435 13.6858 L123.324 0 L126.061 0 L126.517 9.88415 C127.125 21.8972 136.249 25.5467 148.262 25.5467 L148.262 43.0341 C148.262 47.9001 145.677 50.4852 140.811 50.4852 C129.102 50.4852 118.914 45.4671 118.61 28.8921 L113.136 43.6423 C98.6895 50.3332 70.7097 55.3513 44.8589 55.3513 C27.3715 55.3513 10.6445 53.0703 0 47.2919 Z M138.682 76.4881 L126.821 88.5012 L116.177 77.8567 L105.532 88.5012 L93.5193 76.3361 L93.5193 74.6634 L105.532 62.6503 L116.177 73.2948 L126.821 62.6503 L138.682 74.5113 C138.834 74.6634 138.834 76.4881 138.682 76.4881 Z"/><path transform="translate(429.6309 274.522)" d="M147.046 0 L147.502 8.66764 C147.958 17.3353 153.737 20.9848 159.819 23.874 L159.819 47.2919 L152.064 47.2919 C146.438 44.4027 140.811 39.6887 139.747 30.5648 L135.185 47.7481 L109.79 42.1217 L109.486 43.1861 C107.357 47.7481 99.7539 50.4852 93.5193 50.4852 C90.9342 50.4852 88.3491 50.029 85.9161 48.8125 C85.612 51.0935 85.0037 53.3744 84.2434 55.8075 L77.2485 77.5526 C68.5808 83.1789 51.0935 90.478 34.5185 90.478 C8.51558 90.478 0 72.5345 0 53.0703 C0 41.0573 3.19334 29.3483 6.08256 19.7683 L8.66764 19.7683 C7.45113 25.0905 5.4743 34.3664 5.4743 41.5134 C5.4743 57.7843 15.6626 66.4519 36.6474 66.4519 C53.8306 66.4519 74.8154 60.5214 82.2666 55.3513 C76.7923 45.4671 69.3411 37.1036 62.0421 27.6756 L71.318 6.08255 L74.0551 6.08255 C74.6634 7.147 75.2716 8.21144 75.8799 9.27589 L79.6815 15.8146 C84.5475 24.0261 91.6945 25.8509 98.8415 25.8509 C103.403 25.8509 108.269 25.2426 112.679 23.722 L117.85 5.32224 L121.955 6.08255 L118.61 20.2245 L139.138 24.3302 L144.157 0 L147.046 0 Z"/></g></g></svg>
  <h1>رفيقك في مراجعة القرآن</h1>
  <p>ورد يومي من محفوظك، وتسميع وحدك أو مع رفيق</p>
- <div class="get"></div>
+ <div class="get"><button type="button" class="btn1 open">أخبرني عندما يكون جاهز</button><a class="btn1 k" href="#intro">نظرة على التطبيق</a></div>
  <div id="fan" aria-hidden="true">
   <div class="phone side"><div class="screen"><div class="scroll"><img src="site/memo.webp" alt="" width="780" height="1892"></div><div class="isle"></div></div></div>
   <div class="phone side"><div class="screen"><div class="scroll"><img src="site/mushaf.webp" alt="" width="780" height="1688"></div><div class="isle"></div></div></div>
@@ -269,18 +332,42 @@ footer p{font-size:16px;margin-top:16px}
 
 <footer>
  <svg class="logo" viewBox="241.8 188.2 566.4 183.6" role="img" aria-label="آنيس"><use href="#lk-m"/><use href="#lk-t"/></svg>
- <div class="get"></div>
+ <div class="get"><button type="button" class="btn1 open">أخبرني عندما يكون جاهز</button></div>
  <nav class="social" aria-label="حسابات آنيس"><a href="https://www.instagram.com/with.aneesapp" target="_blank" rel="noopener" aria-label="آنيس على إنستجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.facebook.com/with.aneesapp" target="_blank" rel="noopener" aria-label="آنيس على فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></nav>
  <p>© 2026 آنيــس. جميع الحقوق محفوظة</p>
 </footer>
+
+<dialog id="soon" aria-labelledby="soon-t">
+ <div class="talk1">
+  <button type="button" class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="ask"><h2 id="soon-t">آنيــس قريبًا على هاتفك</h2><p>نرسل لك بريدًا واحدًا عندما يكون التطبيق جاهزًا.</p></div>
+  <form novalidate>
+   <fieldset><legend>نوع الجهاز</legend>
+    <label class="dev"><input type="checkbox" name="os" value="iOS"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ap" d=""/></svg><b>iOS</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-10"/></svg></i></label>
+    <label class="dev"><input type="checkbox" name="os" value="Android"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg><b>Android</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-10"/></svg></i></label>
+   </fieldset>
+   <label class="fld"><span>الاسم</span><input name="name" autocomplete="name" maxlength="80"></label>
+   <label class="fld"><span>البريد الإلكتروني</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="160" required placeholder="name@example.com"></label>
+   <input class="trap" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <p class="bad1" role="alert"></p>
+   <button class="btn1" id="send" disabled>أخبرني عندما يكون جاهز</button>
+  </form>
+  <div class="ok" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-10"/></svg><h2>تم التسجيل</h2><p>عندما يكون التطبيق جاهزًا تصلك رسالة على<br><bdi></bdi></p></div>
+  <div class="or"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0Q6.6 5.4 12 6Q6.6 6.6 6 12Q5.4 6.6 0 6Q5.4 5.4 6 0Z"/></svg></div>
+  <nav class="social" aria-label="حسابات آنيس"><a href="https://www.instagram.com/with.aneesapp" target="_blank" rel="noopener" aria-label="آنيس على إنستجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.facebook.com/with.aneesapp" target="_blank" rel="noopener" aria-label="آنيس على فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a role="img" aria-label="آنيس على إكس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></nav>
+ </div>
+ <div class="poster" aria-hidden="true"><strong>مراجعتك اليومية في جيبك</strong><small>تطبيق لمراجعة القرآن</small>
+  <div class="phone"><div class="screen"><div class="scroll"><img src="site/home.webp" alt="" width="780" height="2608"></div><div class="isle"></div></div></div>
+  <div class="bit p"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-10"/></svg></i><span>أُضيف تسميعك إلى ورد اليوم<small>آل عمران · 4 صفحات</small></span></div>
+  <div class="bit q"><img src="site/mahmoud.webp" alt="" width="256" height="256" loading="lazy"><img src="site/ahmed.webp" alt="" width="256" height="256" loading="lazy"><span>مراجعة مع رفيق</span></div>
+ </div>
+</dialog>
 <svg width="0" height="0" style="position:absolute"><defs><g id="mark"><circle cx="46.8" cy="14.7" r="14.7" fill="#df713b"/><path transform="translate(0 34.9)" fill="var(--line,#4a4a41)" d="M 90.12 70.84 C 90.12 68.9 89.42 67.25 87.98 66.03 C 86.47 64.76 83.77 63.62 79.22 63.62 C 79.18 63.62 79.14 63.62 79.1 63.62 C 68.48 63.29 57.55 68.46 46.81 74.3 C 41.6 77.12 36.34 80.15 31.57 82.41 C 26.83 84.65 21.94 86.45 17.36 86.45 C 12.6 86.45 8.69 84.6 5.83 81.35 C 3.09 78.22 1.51 74.01 0.71 69.48 C -0.9 60.43 0.34 48.78 3.36 37.45 L 3.36 37.43 C 5.63 29.12 9.07 20.07 13.59 13 C 17.96 6.15 24.11 0 32.09 0 C 35.68 0 38.52 1.63 40.92 4.51 C 43.15 7.18 45.17 11.13 47.39 16.31 C 48.54 18.98 49.49 21.56 50.37 23.86 C 51.27 26.21 52.09 28.26 53.01 30.1 C 54.78 33.65 56.84 36.2 60.24 37.92 C 61.35 38.41 62.87 38.85 64.84 39.32 C 67 39.82 68.84 40.17 71.42 40.76 C 76.04 41.82 81.49 43.3 85.83 46.35 C 87.57 47.56 87.99 49.95 86.77 51.68 C 85.56 53.41 83.17 53.83 81.44 52.62 C 78.43 50.51 74.29 49.27 69.72 48.23 C 67.69 47.77 65.02 47.22 63.09 46.77 C 61 46.28 58.86 45.7 57.03 44.88 C 56.98 44.85 56.94 44.83 56.89 44.81 C 51.5 42.11 48.41 38.04 46.16 33.52 C 45.05 31.31 44.12 28.95 43.22 26.6 C 42.3 24.2 41.42 21.82 40.35 19.33 C 38.16 14.2 36.5 11.16 35.04 9.41 C 33.76 7.87 32.93 7.66 32.09 7.66 C 28.29 7.66 24.13 10.71 20.04 17.12 C 16.09 23.3 12.91 31.54 10.76 39.42 C 7.89 50.19 6.91 60.62 8.25 68.14 C 8.92 71.9 10.1 74.6 11.59 76.3 C 12.97 77.87 14.77 78.79 17.36 78.79 C 20.15 78.79 23.73 77.64 28.29 75.49 C 32.81 73.35 37.68 70.54 43.15 67.57 C 53.74 61.81 66.35 55.58 79.28 55.96 C 85.01 55.97 89.65 57.41 92.92 60.18 C 96.26 63.01 97.78 66.89 97.78 70.84 C 97.78 75.63 95.82 79.65 92.55 82.41 C 89.35 85.12 85.11 86.45 80.69 86.45 L 53.45 86.45 C 51.33 86.45 49.62 84.73 49.62 82.62 C 49.62 80.51 51.33 78.79 53.45 78.79 L 80.69 78.79 C 83.63 78.79 86.02 77.91 87.61 76.57 C 89.13 75.28 90.12 73.41 90.12 70.84 Z"/></g></defs></svg>
 <script>
 {
 const root=document.documentElement;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const APPLE='M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701', PLAY='M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z';
-// The app is not in the stores yet: when it is, add href to each badge and change the small line to «حمّل من».
-$$('.get').forEach(g=>g.innerHTML=[[APPLE,'App Store'],[PLAY,'Google Play']].map(([d,n])=>`<a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span><small>قريبًا على</small><b>${n}</b></span></a>`).join(''));
 
 // finished rows of the daily portion: [top in screen units, height, appears after how many rows]
 const ROWS=[[311.5,65.5,1],[383.6,65.5,2],[455.7,65.5,3],[527.8,65.5,4],[275,26,4],[675.5,65.5,5],[747.6,65.5,6],[639,26,5]];
@@ -321,17 +408,19 @@ const at2=(e,x,y,z=1,o=1)=>{e.style.setProperty('--x',x);e.style.setProperty('--
 const speak=(e,x,y)=>{clearInterval(vt);ah.classList.toggle('on',e===ah);me.classList.toggle('on',e===me);ses.classList.toggle('talk',!!e);rings.forEach(r=>{r.style.setProperty('--x',x);r.style.setProperty('--y',y);r.style.setProperty('--lv',0)});
  if(!e||calm.matches)return;let n=0;vt=setInterval(()=>{n++;const word=n%13<10;rings.forEach((r,i)=>r.style.setProperty('--lv',word?(.25+Math.random()*.75).toFixed(2):.05))},150)};
 const LINE=[ // [screen, who speaks, for how long]
- [0,'ah',2300],[0,'me',2300],[1,'me',5200],[2,'',3600]];
+ [0,'ah',1900],[0,'me',2300],[1,'me',5200],[2,'',3600]];
 const session=(i=0)=>{const [s,w,t]=LINE[i];ses.dataset.s=s;
  if(s===0){at2(ah,129.5,280.5);at2(me,260.5,280.5)}else if(s===1){at2(ah,84,253.5,.7,0);at2(me,195,253.5)}else{at2(ah,159,249,.75);at2(me,231,249,.75)}
- if(s===0)speak(w==='ah'?ah:me,w==='ah'?129.5:260.5,280.5);else speak(s===1?me:null,195,s===1?253.5:249);
+ // choosing who starts: the label moves from one to the other, the rings stay still behind both as in the design
+ speak(s===1?me:null,195,s===0?308:s===1?253.5:249);
+ if(s===0){const m=w==='me';me.classList.toggle('on',m);ah.classList.toggle('on',!m);$('.tag').style.translate=m?'0':'calc(var(--u)*-131)'}
  if(s===1){let c=250;clock.textContent='04:10';const go=()=>{if(ses.dataset.s!=='1')return;c++;clock.textContent=`0${c/60|0}:${String(c%60).padStart(2,'0')}`;setTimeout(go,1000)};setTimeout(go,1000)}
  st=setTimeout(session,t,(i+1)%LINE.length)};
 const SCENES={
  wird:v=>{clearTimeout(wt);if(v)calm.matches?tick(6):wird();else tick(0)},
  hid:v=>play(+v),
  err:v=>{clearTimeout(et);if(!v||calm.matches)$('#errs').classList.remove('down');else errs(false)},
- mate:v=>{clearTimeout(st);clearInterval(vt);if(v&&!calm.matches)session();else{ses.dataset.s=0;at2(ah,129.5,280.5);at2(me,260.5,280.5);speak(null,195,308)}}
+ mate:v=>{clearTimeout(st);clearInterval(vt);if(v&&!calm.matches)session();else{ses.dataset.s=0;$('.tag').style.translate='0';at2(ah,129.5,280.5);at2(me,260.5,280.5);speak(null,195,308);me.classList.add('on')}}
 };
 const shows=rows.map(r=>[r,$('.art',r)]);
 shows.forEach(([r])=>SCENES[r.id](false));
@@ -348,10 +437,10 @@ const stops=()=>{const end=document.documentElement.scrollHeight-innerHeight;ret
 const paged=()=>mouse.matches&&!calm.matches&&!root.classList.contains('wait')&&pages.every(p=>p.offsetHeight<=innerHeight+4);
 const travel=to=>{const from=scrollY,s=performance.now(),D=850;moving=1;const f=n=>{const t=cl((n-s)/D),e=t<.5?4*t**3:1-(2-2*t)**3/2;scrollTo(0,mix(from,to,e));if(t<1)requestAnimationFrame(f);else moving=0};requestAnimationFrame(f)};
 const flip=d=>{const a=stops(),to=d>0?a.find(v=>v>scrollY+8):a.reverse().find(v=>v<scrollY-8);if(to!==undefined)travel(to)};
-addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||!paged()||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();
+addEventListener('wheel',e=>{if(soon.open||e.ctrlKey||e.shiftKey||!paged()||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();
  // the tail of a trackpad push keeps arriving and shrinking: only a new push counts
  const n=performance.now(),d=Math.abs(e.deltaY),tail=n-lastT<140&&d<=lastD*1.35+3;lastT=n;lastD=d;if(!moving&&!tail)flip(e.deltaY)},{passive:false});
-addEventListener('keydown',e=>{if(!paged()||e.ctrlKey||e.metaKey||e.altKey)return;const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1,' ':e.shiftKey?-1:1}[e.key];if(!d||(e.key===' '&&e.target.closest('a')))return;e.preventDefault();if(!moving)flip(d)});
+addEventListener('keydown',e=>{if(soon.open||!paged()||e.ctrlKey||e.metaKey||e.altKey)return;const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1,' ':e.shiftKey?-1:1}[e.key];if(!d||(e.key===' '&&e.target.closest('a,button')))return;e.preventDefault();if(!moving)flip(d)});
 let on=0,t0=1e12;
 function frame(now){
  const still=calm.matches;let move=0;
@@ -364,6 +453,29 @@ function frame(now){
 }
 const go=()=>{if(!on){on=1;requestAnimationFrame(frame)}};
 addEventListener('resize',go);addEventListener('resize',head);addEventListener('resize',()=>{if(step>=0)mark(Math.min(step<=WRONG?step:step-1,LAST))});addEventListener('load',go);calm.addEventListener('change',go);
+// "tell me when it is ready": the registration reaches Mahmoud's own Telegram bot, through the server the app already uses for feedback
+const soon=$('#soon'), form=$('form',soon), send=$('#send'), mail=form.elements.email, bad=$('.bad1',soon);
+$('#ap').setAttribute('d',APPLE);
+const good=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim());
+const ua=navigator.userAgent, os=/iPhone|iPad/.test(ua)?0:/Android/.test(ua)?1:-1;if(os>=0)form.elements.os[os].checked=true;
+$$('.open').forEach(b=>b.addEventListener('click',()=>{soon.classList.remove('sent');bad.textContent='';soon.showModal();root.classList.add('held');if(mouse.matches)form.elements.name.focus({preventScroll:true})}));
+soon.addEventListener('close',()=>root.classList.remove('held'));
+$('.x',soon).addEventListener('click',()=>soon.close());
+soon.addEventListener('mousedown',e=>{if(e.target===soon)soon.close()});
+form.addEventListener('input',()=>{send.disabled=!good();bad.textContent=''});
+form.addEventListener('submit',async e=>{e.preventDefault();if(send.disabled||!good())return;
+ const f=form.elements, to=mail.value.trim();send.disabled=true;send.textContent='جارٍ الإرسال…';
+ try{if(!f.site.value){
+  const d=new FormData();d.append('type','idea');
+  d.append('message',['🔔 أخبرني عندما يكون جاهز',`الاسم: ${f.name.value.trim()||'-'}`,`الإيميل: ${to}`,`الجهاز: ${[...f.os].filter(o=>o.checked).map(o=>o.value).join(' + ')||'-'}`].join('\n'));
+  d.append('meta',JSON.stringify({build:'website',host:location.host}));
+  const r=await fetch('https://anees-feedback.raafatuix.workers.dev',{method:'POST',body:d});if(!r.ok)throw 0}
+  $('.ok bdi',soon).textContent=to;soon.classList.add('sent');form.reset();send.disabled=true;$('.x',soon).focus();
+ }catch(_){bad.textContent='لم يصل التسجيل. يمكن إعادة المحاولة بعد قليل.';send.disabled=false}
+ send.textContent='أخبرني عندما يكون جاهز'});
+// the black button goes to the next section with the same movement as the wheel
+$('.btn1.k').addEventListener('click',e=>{if(calm.matches)return;e.preventDefault();if(paged())flip(1);else $('#intro').scrollIntoView({behavior:'smooth'})});
+
 head();document.fonts.ready.then(head);go();
 
 // splash: the logo draws itself, rests, then travels to its place at the top while the page fades in
