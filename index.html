@@ -190,6 +190,7 @@ h3{font-size:clamp(32px,3.5vw,54px);line-height:1.4}
 /* ---------- the last section: a whole screen like the others, in the colour of the first ---------- */
 footer{position:relative;overflow:hidden;background:var(--sage);min-height:max(100svh,600px);display:grid;grid-template-rows:1fr auto;padding:0 max(32px,(100vw - 1200px)/2)}
 .close{display:grid;align-content:center;justify-items:center;text-align:center;padding:48px 0 32px;position:relative}
+.close>:not(.two){position:relative;z-index:1}
 .two{position:relative;width:clamp(150px,24svh,216px)}
 .two>svg{display:block;width:100%;height:auto;overflow:visible;position:relative}
 .two .voice{--u:clamp(.9px,.125svh,1.3px);top:50%;left:50%;z-index:0}
