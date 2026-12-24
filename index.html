@@ -251,6 +251,7 @@ footer{background:var(--page);min-height:max(100svh,600px);display:grid;grid-tem
 html.held{overflow:hidden}
 #soon{width:min(75vw,1120px);height:min(84svh,720px);max-width:none;max-height:none;padding:0;border:0;border-radius:32px;background:var(--page);color:var(--ink);overflow:hidden}
 #soon[open]{display:grid;grid-template-columns:1fr 1fr}
+#soon{position:fixed}#soon-t:focus{outline:none}
 #soon::backdrop{background:#20211f8c}
 .motion #soon[open]{animation:up .5s var(--ease)}.motion #soon[open]::backdrop{animation:show .3s}
 @keyframes up{from{opacity:0;transform:translateY(28px)}}
@@ -301,7 +302,7 @@ html.held{overflow:hidden}
 @media(max-width:860px){
  #soon{width:100%;height:fit-content;max-height:94dvh;margin:auto 0 0;border-radius:28px 28px 0 0;overflow:auto}
  #soon[open]{display:flex;flex-direction:column}.poster{order:-1;flex:none}
- .talk1{padding:10px 20px 18px;overflow:visible}.x{top:10px;right:10px;color:var(--page)}
+ .talk1{padding:10px 20px 18px;overflow:visible}.x{top:10px;right:auto;left:10px;color:var(--page)}.x:focus-visible{outline-color:var(--page)!important}
  .poster{height:clamp(112px,calc(94dvh - 560px),230px);--w:190px;display:grid;align-content:start}
  .poster strong{font-size:23px;margin-top:20px}.poster small{font-size:15px}.poster .phone{top:104px}.bit{display:none}
  .talk1{min-height:0}#soon h2{font-size:23px;margin-top:6px}#soon p{font-size:16px}#soon form{gap:10px;margin-top:10px}
@@ -379,9 +380,9 @@ html.held{overflow:hidden}
 </footer>
 
 <dialog id="soon" aria-labelledby="soon-t">
- <div class="talk1">
   <button type="button" class="x" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <div class="ask"><h2 id="soon-t">آنيــس قريبًا على هاتفك</h2><p>نرسل لك بريدًا واحدًا عندما يكون التطبيق جاهزًا.</p></div>
+ <div class="talk1">
+  <div class="ask"><h2 id="soon-t" tabindex="-1" autofocus>آنيــس قريبًا على هاتفك</h2><p>نرسل لك بريدًا واحدًا عندما يكون التطبيق جاهزًا.</p></div>
   <form novalidate>
    <fieldset><legend>نوع الجهاز</legend>
     <label class="dev"><input type="checkbox" name="os" value="iOS"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ap" d=""/></svg><b>iOS</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-10"/></svg></i></label>
