@@ -51,7 +51,7 @@ h1{font-size:clamp(36px,4.3vw,64px);line-height:1.4}
 @media(hover:hover){.btn1:hover{background:#383a36}}
 .btn1:active{transform:scale(.98)}
 :is(.btn1,#soon button,#soon a):focus-visible{outline:2px solid var(--green);outline-offset:3px}
-#fan{--w:max(300px,33svh);position:relative;width:calc(100% + 40px);flex:1;min-height:0;margin-top:clamp(40px,8svh,84px);z-index:0}
+#fan{--w:max(236px,33.4svh);position:relative;width:calc(100% + 40px);flex:1;min-height:0;margin-top:clamp(40px,8svh,84px);z-index:0}
 #fan .phone{position:absolute;left:50%;top:0;margin-left:calc(var(--w)*-.518)}
 .draw{fill:none;stroke:var(--line);stroke-width:5.105;stroke-linecap:round;stroke-linejoin:round}
 .book{position:absolute;inset:0;width:100%;height:100%;z-index:0;fill:#fff;fill-opacity:.26}
@@ -69,6 +69,10 @@ h1{font-size:clamp(36px,4.3vw,64px);line-height:1.4}
 #splash .draw{stroke-dasharray:1 2;animation:draw 1.3s cubic-bezier(.5,0,.3,1) infinite alternate}
 .wait{overflow:hidden}.wait :is(#top>*,#top>* *){animation-play-state:paused!important}.wait #top>*{visibility:hidden}
 
+.spl{background:linear-gradient(#f3dfd1,#fbfaf7 55%)!important}.spl svg{position:absolute;inset:0;width:100%;height:100%}.spl .st{position:absolute;inset:0 0 auto;width:100%;height:auto}
+.spl .big{fill:none;stroke:#df713b;stroke-width:5.105;stroke-linecap:round;stroke-linejoin:round}
+.motion .spl .draw{stroke-dasharray:1 2;animation:draw 1.1s cubic-bezier(.5,0,.3,1) .7s both,show .03s linear .7s both}
+.motion .spl .hd{animation:show .5s linear 1.5s both}
 /* ---------- phone ---------- */
 .phone{--u:calc(var(--w)/390);--rim:calc(var(--w)*.018);text-align:start;width:calc(var(--w)*1.036);height:calc(var(--u)*844 + var(--rim)*2);padding:var(--rim);background:#1a1b19;border-radius:calc(var(--w)*.154)}
 .screen{isolation:isolate;clip-path:inset(0 round calc(var(--w)*.136));position:relative;height:100%;border-radius:calc(var(--w)*.136);overflow:hidden;background:var(--page)}
@@ -319,9 +323,11 @@ html.held{overflow:hidden}
  <p>ورد يومي من محفوظك، وتسميع وحدك أو مع رفيق</p>
  <div class="get"><button type="button" class="btn1 open">أخبرني عندما يكون جاهز</button></div>
  <div id="fan" aria-hidden="true">
-  <div class="phone side"><div class="screen"><div class="scroll"><img src="site/memo.webp" alt="" width="780" height="1892"></div><div class="isle"></div></div></div>
-  <div class="phone side"><div class="screen"><div class="scroll"><img src="site/mushaf.webp" alt="" width="780" height="1688"></div><div class="isle"></div></div></div>
-  <div class="phone"><div class="screen"><div class="scroll"><img src="site/home.webp" alt="" width="780" height="2608"></div><div class="isle"></div></div></div>
+  <div class="phone side"><div class="screen"><div class="scroll"><img src="site/home.webp" alt="" width="780" height="2608"></div><div class="isle"></div></div></div>
+  <div class="phone side"><div class="screen ses" data-s="0"><i class="ring r1" style="--d:294;--o:.6"></i><i class="ring r2" style="--d:236;--o:.6"></i><i class="ring r3" style="--d:196;--o:.85"></i>
+   <div class="who" style="--x:129.5;--y:280.5"><img src="site/ahmed.webp" alt="" width="256" height="256"></div><div class="who" style="--x:260.5;--y:280.5"><img src="site/mahmoud.webp" alt="" width="256" height="256"></div>
+   <div class="sc s0"><span class="nm c" style="top:calc(var(--u)*338)">أنت</span><span class="nm m" style="top:calc(var(--u)*338)">أحمد</span><div class="h" style="top:calc(var(--u)*404)">من يسمّع أولًا؟</div><div class="d" style="top:calc(var(--u)*444)">اضغط على من سيبدأ، ويمكنكما التبديل بعد كل تسميع.</div><div class="btn" style="top:calc(var(--u)*643)">ابدأ التسميع</div></div><div class="isle"></div></div></div>
+  <div class="phone"><div class="screen spl"><svg viewBox="0 0 390 844"><g opacity=".045" transform="translate(-392 -388) scale(11.283)"><circle cx="58.04" cy="29.27" r="9.818" fill="#df713b"/><g style="--line:#df713b"><path class="big" pathLength="1" transform="translate(29.376 45.276)" d="M53.2056 30.436C50.7526 28.718 47.5616 27.81 44.4926 27.11C41.2876 26.38 38.3176 25.868 36.5026 25.043C33.6296 23.606 31.8466 21.4 30.5016 18.654C29.0766 15.861 28.1996 12.885 26.6966 9.327C25.2366 5.89 24.0076 3.559 22.7696 2.086C21.5236 0.592 20.2946 0 18.8426 0C14.9156 0 11.4786 3.068 8.65562 7.486C5.83462 11.902 3.62062 17.667 2.15162 23.073C0.187621 30.435 -0.549379 37.799 0.433621 43.322C0.924621 46.087 1.84362 48.388 3.25562 49.996C4.66762 51.607 6.56962 52.527 9.02462 52.527C11.4786 52.527 14.3016 51.545 17.4006 50.08C20.4996 48.615 23.8746 46.667 27.4336 44.734C34.5456 40.871 42.3936 37.07 50.2406 37.309C56.5926 37.309 60.0786 40.393 60.0786 44.672C60.0786 49.61 56.1516 52.527 51.2426 52.527H33.0786"/></g></g><g transform="translate(135 376)"><circle class="hd" cx="58.04" cy="29.27" r="9.818" fill="#df713b"/><path class="draw" pathLength="1" transform="translate(29.376 45.276)" d="M53.2056 30.436C50.7526 28.718 47.5616 27.81 44.4926 27.11C41.2876 26.38 38.3176 25.868 36.5026 25.043C33.6296 23.606 31.8466 21.4 30.5016 18.654C29.0766 15.861 28.1996 12.885 26.6966 9.327C25.2366 5.89 24.0076 3.559 22.7696 2.086C21.5236 0.592 20.2946 0 18.8426 0C14.9156 0 11.4786 3.068 8.65562 7.486C5.83462 11.902 3.62062 17.667 2.15162 23.073C0.187621 30.435 -0.549379 37.799 0.433621 43.322C0.924621 46.087 1.84362 48.388 3.25562 49.996C4.66762 51.607 6.56962 52.527 9.02462 52.527C11.4786 52.527 14.3016 51.545 17.4006 50.08C20.4996 48.615 23.8746 46.667 27.4336 44.734C34.5456 40.871 42.3936 37.07 50.2406 37.309C56.5926 37.309 60.0786 40.393 60.0786 44.672C60.0786 49.61 56.1516 52.527 51.2426 52.527H33.0786"/></g></svg><img class="st" src="site/status.webp" alt="" width="780" height="124"><div class="isle"></div></div></div>
  </div>
 </section>
 
@@ -439,7 +445,7 @@ const wird=(n=0)=>{tick(n);wt=setTimeout(wird,n===0?1300:n===6?3600:1000,n===6?0
 const errs=d=>{$('#errs').classList.toggle('down',d);et=setTimeout(errs,d?4200:3400,!d)};
 // the session, scene by scene: the two together, the choice falls on «أنت», reciting with the voice rings, the end.
 // The rings' movement is the one drawn in Figma (2 s loops), so each scene lasts whole loops
-const ses=$('.ses'), ah=$('.ah'), me=$('.me'), rings=$$('.ring'), clock=$('.s1 .n');
+const ses=$('#mate .ses'), ah=$('.ah'), me=$('.me'), rings=$$('#mate .ring'), clock=$('.s1 .n');
 const put=(e,x,y,z=1,o=1)=>{e.style.setProperty('--x',x);e.style.setProperty('--y',y);e.style.scale=z;e.style.opacity=o};
 const LINE=[[0,0,2000],[0,1,2400],[1,1,4000],[2,1,4000]]; // [screen, chosen, for how long]
 const scene=(s,picked)=>{ses.dataset.s=s;ses.classList.toggle('pick',!!picked);me.classList.toggle('on',!!picked);rings.forEach(r=>r.style.setProperty('--y',s?250:308));
