@@ -1,8 +1,8 @@
 {
   "id": "anees-beta",
-  "name": "آنيس (تجريبي)",
-  "short_name": "آنيس β",
-  "description": "النسخة التجريبية من آنيس، لتجربة الميزات قبل إطلاقها",
+  "name": "إيلاف (تجريبي)",
+  "short_name": "إيلاف β",
+  "description": "النسخة التجريبية من إيلاف، لتجربة الميزات قبل إطلاقها",
   "start_url": "./app/index.html",
   "scope": "./",
   "display": "standalone",

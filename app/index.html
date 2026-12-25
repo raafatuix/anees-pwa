@@ -5,15 +5,15 @@
   <!-- التطبيق اتنقل لـ /app/ في ديسمبر 2026، وكل ملفاته (css وfonts وlab وsw.js) لسه في الجذر -->
   <base href="../" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>آنيس | أُنسُك اليومي بالقرآن</title>
+  <title>إيلاف | أُنسُك اليومي بالقرآن</title>
 
   <!-- PWA & Mobile Home Screen Meta Tags -->
   <meta name="theme-color" content="#F1EFEA" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="آنيس" />
+  <meta name="apple-mobile-web-app-title" content="إيلاف" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="description" content="آنيس — رفيقك الذكي لتنظيم الحفظ والمراجعة اليومية للقرآن الكريم" />
+  <meta name="description" content="إيلاف — رفيقك الذكي لتنظيم الحفظ والمراجعة اليومية للقرآن الكريم" />
 
   <!-- PWA Manifest & Icons -->
   <link rel="manifest" href="manifest.json" />
@@ -97,7 +97,7 @@
     }
 
     /* =========================================================================
-       ANEES DESIGN SYSTEM TOKENS (LIGHT & DARK MODES)
+       EILAF DESIGN SYSTEM TOKENS (LIGHT & DARK MODES)
        ========================================================================= */
     :root {
       --bg-canvas: #F1EFEA;
@@ -447,7 +447,7 @@
           <line x1="75" y1="101" x2="89" y2="101" stroke="#7A6A73" stroke-width="4" stroke-linecap="round" />
         </svg>
       </div>
-      <h1 class="splash-title-anim text-4xl font-bold tracking-tight ds-text-primary mb-2">آنيس</h1>
+      <h1 class="splash-title-anim text-4xl font-bold tracking-tight ds-text-primary mb-2">إيلاف</h1>
       <p class="splash-subtitle-anim text-[18px] font-medium ds-text-secondary">أُنسُك اليومي بالقرآن</p>
     </div>
 
@@ -1408,7 +1408,7 @@
         container.innerHTML = `
           <div class="smart-fade">
             <div class="mb-6">
-              <h1 class="text-2xl font-bold ds-text-primary leading-snug mb-1.5">أهلاً بك في آنيس</h1>
+              <h1 class="text-2xl font-bold ds-text-primary leading-snug mb-1.5">أهلاً بك في إيلاف</h1>
               <p class="text-[16px] ds-text-secondary leading-relaxed">
                 لنُخصّص لك تجربة تناسبك وترافقك في وردك اليومي، دعنا نتعرف بك.
               </p>
@@ -3243,9 +3243,9 @@
           <div class="space-y-2.5">
             <h2 class="text-[18px] font-bold ds-text-primary px-1">تثبيت التطبيق على الشاشة الرئيسية</h2>
             <div class="ds-surface-clean rounded-[28px] p-5">
-              <h3 class="text-[18px] font-bold ds-text-primary mb-1">اجعل آنيس قريباً منك</h3>
+              <h3 class="text-[18px] font-bold ds-text-primary mb-1">اجعل إيلاف قريباً منك</h3>
               <p class="text-[14px] ds-text-secondary leading-relaxed mb-4">
-                للوصول السريع واستخدام آنيس بدون إنترنت من قائمة Chrome أو زر المشاركة في Safari، اختر «إضافة إلى الشاشة الرئيسية».
+                للوصول السريع واستخدام إيلاف بدون إنترنت من قائمة Chrome أو زر المشاركة في Safari، اختر «إضافة إلى الشاشة الرئيسية».
               </p>
               <button type="button" onclick="openInstallAppSheet()" class="w-full h-13 py-3.5 rounded-full ds-btn-primary text-[16px] font-medium">
                 تثبيت التطبيق
@@ -3299,9 +3299,9 @@
             </div>
           </div>
 
-          <!-- Section: عن آنيس -->
+          <!-- Section: عن إيلاف -->
           <div class="space-y-2.5">
-            <h2 class="text-[18px] font-bold ds-text-primary px-1">عن آنيس</h2>
+            <h2 class="text-[18px] font-bold ds-text-primary px-1">عن إيلاف</h2>
             <div class="ds-surface-clean rounded-[28px] divide-y ds-border overflow-hidden">
               <button type="button" onclick="shareAppLink()" class="w-full px-5 py-4 flex items-center justify-start gap-3 text-[16px] font-medium ds-text-primary active:opacity-70 transition">
                 <svg class="w-5 h-5 ds-text-primary" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
@@ -3430,9 +3430,9 @@
     }
 
     function shareAppLink() {
-      const text = 'تطبيق آنيس — أُنسُك اليومي بالقرآن، رفيقك الذكي لتنظيم الحفظ والمراجعة اليومية.';
+      const text = 'تطبيق إيلاف — أُنسُك اليومي بالقرآن، رفيقك الذكي لتنظيم الحفظ والمراجعة اليومية.';
       if (navigator.share) {
-        navigator.share({ title: 'آنيس', text, url: window.location.href }).catch(() => {});
+        navigator.share({ title: 'إيلاف', text, url: window.location.href }).catch(() => {});
       } else {
         fallbackCopy(`${text}
 ${window.location.href}`);
@@ -3828,7 +3828,7 @@ ${window.location.href}`);
       openUniversalSheet(`
         <div class="space-y-4">
           <div>
-            <h3 class="text-xl font-bold ds-text-primary">أضف آنيس لشاشتك الرئيسية</h3>
+            <h3 class="text-xl font-bold ds-text-primary">أضف إيلاف لشاشتك الرئيسية</h3>
             <p class="text-[14px] ds-text-secondary mt-1">لوصول أسرع وتجربة كاملة بدون إنترنت</p>
           </div>
 
@@ -3858,7 +3858,7 @@ ${window.location.href}`);
         <div class="space-y-3">
           <h3 class="text-xl font-bold ds-text-primary">عن التطبيق</h3>
           <p class="text-[16px] ds-text-secondary leading-loose">
-            تطبيق "آنيس" هو رفيقك المثالي في رحلة حفظ القرآن الكريم. يتيح لك التطبيق تنظيم وردك اليومي بين الماضي القريب لتثبيت أحدث ما حفظت، والماضي البعيد للمراجعة الدورية بترتيب المصحف الشريف، مع توفير تجربة سلسة تعمل حتى في حالة عدم الاتصال بالإنترنت.
+            تطبيق "إيلاف" هو رفيقك المثالي في رحلة حفظ القرآن الكريم. يتيح لك التطبيق تنظيم وردك اليومي بين الماضي القريب لتثبيت أحدث ما حفظت، والماضي البعيد للمراجعة الدورية بترتيب المصحف الشريف، مع توفير تجربة سلسة تعمل حتى في حالة عدم الاتصال بالإنترنت.
           </p>
           ${window.ANEES_NEW ? `
           <div class="pt-2 space-y-1.5 text-[14px] ds-text-secondary leading-relaxed">
@@ -3881,7 +3881,7 @@ ${window.location.href}`);
         <div class="space-y-4">
           <div>
             <h3 class="text-xl font-bold ds-text-primary">الشكاوي والمقترحات</h3>
-            <p class="text-[16px] ds-text-secondary mt-1.5 leading-relaxed">ساعدنا في تطوير آنيس: أبلغنا عن مشكلة واجهتك، أو اقترح ما يُحسّن تجربتك في التطبيق.</p>
+            <p class="text-[16px] ds-text-secondary mt-1.5 leading-relaxed">ساعدنا في تطوير إيلاف: أبلغنا عن مشكلة واجهتك، أو اقترح ما يُحسّن تجربتك في التطبيق.</p>
           </div>
 
           <div class="space-y-2">

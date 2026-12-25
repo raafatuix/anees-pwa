@@ -52,7 +52,7 @@
     a.forEach(r => { const l = out[out.length - 1]; if (l && r[0] <= l[1] + 1) l[1] = Math.max(l[1], r[1]); else out.push([r[0], r[1]]); });
     return out;
   }
-  // ورد اليوم من حالة تطبيق آنيس (نفس منطق التطبيق: القريب + البعيد)
+  // ورد اليوم من حالة تطبيق إيلاف (نفس منطق التطبيق: القريب + البعيد)
   function wirdFromAppState(st) {
     if (!st || !Array.isArray(st.items)) return [];
     const byId = new Map(st.items.map(i => [i.id, i]));

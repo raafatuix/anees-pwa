@@ -1,4 +1,4 @@
-// آنيس: الشكاوي والمقترحات → بوت تليجرام
+// إيلاف: الشكاوي والمقترحات → بوت تليجرام
 // Cloudflare Worker. الإعدادات (Secrets): BOT_TOKEN من BotFather، و CHAT_ID بتاع محمود.
 // لو CHAT_ID لسه مش متحط: افتح /chatid بعد ما تبعت أي رسالة للبوت، وهيطلعلك الرقم.
 
@@ -41,7 +41,7 @@ export default {
     }
 
     if (request.method === 'OPTIONS') return new Response(null, { status: h['Access-Control-Allow-Origin'] ? 204 : 403, headers: h });
-    if (request.method !== 'POST') return new Response('آنيس: الشكاوي والمقترحات', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    if (request.method !== 'POST') return new Response('إيلاف: الشكاوي والمقترحات', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     if (!h['Access-Control-Allow-Origin']) return json({ ok: false, error: 'origin' }, 403, {});
     if (!env.BOT_TOKEN || !env.CHAT_ID) return json({ ok: false, error: 'not configured' }, 503, h);
 

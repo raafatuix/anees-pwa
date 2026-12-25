@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F1EFEA">
-<title>تسميع الورد — آنيس</title>
+<title>تسميع الورد — إيلاف</title>
 <style>
 @font-face{font-family:'AmiriQuran';src:url('amiri-quran.woff2') format('woff2');font-display:swap}
 @font-face{font-family:'thmanyah';src:url('../fonts/thmanyahserifdisplay-Regular.otf') format('opentype');font-weight:400;font-display:swap}
 @font-face{font-family:'thmanyah';src:url('../fonts/thmanyahserifdisplay-Medium.otf') format('opentype');font-weight:500;font-display:swap}
 @font-face{font-family:'thmanyah';src:url('../fonts/thmanyahserifdisplay-Bold.otf') format('opentype');font-weight:700;font-display:swap}
-/* ألوان آنيس (نفس tokens التطبيق) */
+/* ألوان إيلاف (نفس tokens التطبيق) */
 :root{--bg-canvas:#F1EFEA;--bg-surface:#FFFFFF;--bg-surface-alt:#DFDDD7;--bg-pill-soft:#EFECE6;--color-primary:#20211F;--color-accent:#DF713B;--text-primary:#20211F;--text-secondary:#4A4A41;--border-subtle:#D7D5CE;--shadow-card:0 4px 20px rgba(32,33,31,.04);--shadow-dock:0 8px 28px rgba(32,33,31,.08);--color-success:#426347;--color-error:#A33D36;--bg-error-soft:#F4E0DA;--bg-success-soft:#E4EBDF;--bg-accent-soft:#F3DFD1;--page:#FBFAF7;--hid:#D9D6CE}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
@@ -130,7 +130,7 @@ button:disabled{opacity:.4;cursor:default}
 </head>
 <body>
 <header class="top">
-  <a class="back" id="back" href="../app/?from=recite" aria-label="العودة إلى آنيس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+  <a class="back" id="back" href="../app/?from=recite" aria-label="العودة إلى إيلاف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
   <div class="prog" aria-live="polite">
     <div class="prog-row"><button class="ptitle" id="ptitle" type="button" aria-haspopup="dialog" disabled><span id="ptxt">تسميع ورد اليوم</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><b id="ppct">0%</b></div>
     <div class="bar"><i id="pbar"></i></div>
@@ -203,10 +203,10 @@ button:disabled{opacity:.4;cursor:default}
 <script>
 (function(){
   const $=id=>document.getElementById(id);
-  const AR=n=>String(n);   // الأرقام كلها إنجليزي في آنيس
+  const AR=n=>String(n);   // الأرقام كلها إنجليزي في إيلاف
   const SAVE_KEY='anees_recite_v1', MARKS_KEY='anees_recite_marks';
   let data=null, idx=null, rc=null, spans=[], rngWords=[], pageEls=new Map(), pageList=[], cur=0, hideOn=true, rubStarts=[], pageFirst=[];
-  let wird=null;   // {date, key, all:[{n,kind}], words:{n:عدد الكلمات}, total} لما الصفحة جاية من ورد آنيس
+  let wird=null;   // {date, key, all:[{n,kind}], words:{n:عدد الكلمات}, total} لما الصفحة جاية من ورد إيلاف
   let segs=[], seg=0;
   let single=0;     // تسميع ربع واحد من المحفوظات (?q=N)
   let free=null;    // تسميع حر من المحفوظات: {kind:'surah',s} أو {kind:'page',from,to}، بنطاق كلمات [a,b]  // مقاطع التسميع بالترتيب: كل مقطع أرباع متتالية من نوع واحد (قريب/بعيد)
@@ -356,7 +356,7 @@ button:disabled{opacity:.4;cursor:default}
         startPhase();
         return;
       }
-      $('empty').textContent='لا يوجد ورد لليوم في آنيس. عُد إلى التطبيق وأضف محفوظك.';
+      $('empty').textContent='لا يوجد ورد لليوم في إيلاف. عُد إلى التطبيق وأضف محفوظك.';
       setLoading(false); closeLoad(); return;
     }
     // فتح مباشر من غير ورد: اختيار نطاق (للتجربة بس)
@@ -381,7 +381,7 @@ button:disabled{opacity:.4;cursor:default}
     try{ const u=new URL(location.href); u.searchParams.set('page',from); history.replaceState(null,'',u); }catch(_){}
     start([r]);
   }
-  // الأرباع اللي اتسمّعت كلها جوه النطاق [a,b] ومن ورد النهارده: تتعلّم في آنيس
+  // الأرباع اللي اتسمّعت كلها جوه النطاق [a,b] ومن ورد النهارده: تتعلّم في إيلاف
   function markCovered(a,b){
     const st=lsGet('anees_quran_v2'); if(!st) return 0;
     const today=new Set(MushafLab.wirdFromAppState(st).map(w=>w.n)); let n=0;
@@ -391,7 +391,7 @@ button:disabled{opacity:.4;cursor:default}
     return n;
   }
 
-  // اللي خلص النهارده: متعلّم في آنيس، أو اتسمّع ولسه آنيس متفتحش
+  // اللي خلص النهارده: متعلّم في إيلاف، أو اتسمّع ولسه إيلاف متفتحش
   function doneSet(){
     const out=new Set(), st=lsGet('anees_quran_v2')||{}, ts=st.todaySession||{};
     const q=new Map((st.items||[]).map(i=>[i.id,i.quarter]));
@@ -452,7 +452,7 @@ button:disabled{opacity:.4;cursor:default}
   }
   function closePick(){ $('shPick').classList.remove('on'); if(!document.querySelector('.sheet.on')) $('scrim').classList.remove('on'); }
   $('ptitle').onclick=openPick;
-  // ===== الشيتات: سحب لتحت أو ضغطة برّه بتقفل، زي شيتات آنيس =====
+  // ===== الشيتات: سحب لتحت أو ضغطة برّه بتقفل، زي شيتات إيلاف =====
   const CLOSERS={ shPick:()=>closePick(), shMic:()=>{ $('shMic').classList.remove('on'); offScrim(); }, shDone:()=>closeSheet() };
   function offScrim(){ if(!document.querySelector('.sheet.on')) $('scrim').classList.remove('on'); }
   function dismiss(el){
@@ -604,13 +604,13 @@ button:disabled{opacity:.4;cursor:default}
     const pct=Math.round(done/total*100);
     $('ppct').textContent=AR(pct)+'%'; $('pbar').style.width=pct+'%';
     if(!wird) return;
-    // الربع اللي خلص يتعلّم في آنيس
+    // الربع اللي خلص يتعلّم في إيلاف
     const fresh=quarterEnds.filter(q=>t.pos>q.last&&!reported.has(q.n));
     if(!fresh.length) return;
     fresh.forEach(q=>reported.add(q.n));
     const m=lsGet(MARKS_KEY); const prev=(m&&m.date===wird.date&&Array.isArray(m.quarters))?m.quarters:[];
     lsSet(MARKS_KEY,{date:wird.date,quarters:[...new Set([...prev,...fresh.map(q=>q.n)])]});
-    if(!t.done) toast(fresh.length===1?'أتممت ربعاً، وسُجّل في آنيس ✓':'أتممت '+AR(fresh.length)+' أرباع، وسُجّلت في آنيس ✓');
+    if(!t.done) toast(fresh.length===1?'أتممت ربعاً، وسُجّل في إيلاف ✓':'أتممت '+AR(fresh.length)+' أرباع، وسُجّلت في إيلاف ✓');
   }
   function save(){
     if(!wird||!rc) return; const t=rc.track, p=t.pos, q=quarterEnds.find(x=>p>=x.first&&p<=x.last);
@@ -627,11 +627,11 @@ button:disabled{opacity:.4;cursor:default}
   function onDone(){
     if(rc) rc.stop(); setAlert(false);
     if(single){
-      // لو الربع ده من ورد النهارده، يتعلّم في آنيس
+      // لو الربع ده من ورد النهارده، يتعلّم في إيلاف
       const st=lsGet('anees_quran_v2'), inWird=MushafLab.wirdFromAppState(st).some(w=>w.n===single);
       if(inWird){ const date=(st.todaySession&&st.todaySession.date)||'', m=lsGet(MARKS_KEY), prev=(m&&m.date===date&&Array.isArray(m.quarters))?m.quarters:[];
         lsSet(MARKS_KEY,{date,quarters:[...new Set([...prev,single])]}); }
-      sheet('تبارك الله فيك','أتممت تسميع الربع '+AR(single)+(inWird?'، وسُجّل في ورد اليوم.':'.'),'العودة إلى آنيس',()=>{ location.href='../app/?from=recite'; },'star');
+      sheet('تبارك الله فيك','أتممت تسميع الربع '+AR(single)+(inWird?'، وسُجّل في ورد اليوم.':'.'),'العودة إلى إيلاف',()=>{ location.href='../app/?from=recite'; },'star');
       return;
     }
     if(free){
@@ -640,7 +640,7 @@ button:disabled{opacity:.4;cursor:default}
         const nx=free.to+1;
         sheet('أتممت حتى صفحة '+AR(free.to),'بارك الله فيك.'+note+' هل تريد أن تُكمل من صفحة '+AR(nx)+'؟','أكمل من صفحة '+AR(nx),()=>{ closeSheet(); openLoad(); startPages(nx); });
       } else {
-        sheet('تبارك الله فيك',(free.kind==='surah'?'أتممت تسميع سورة '+data.names[free.s]+'.':'أتممت التسميع حتى آخر المصحف.')+note,'العودة إلى آنيس',()=>{ location.href='../app/?from=recite'; },'star');
+        sheet('تبارك الله فيك',(free.kind==='surah'?'أتممت تسميع سورة '+data.names[free.s]+'.':'أتممت التسميع حتى آخر المصحف.')+note,'العودة إلى إيلاف',()=>{ location.href='../app/?from=recite'; },'star');
       }
       return;
     }
