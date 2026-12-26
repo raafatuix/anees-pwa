@@ -25,6 +25,12 @@ main p,li{color:var(--ink2);margin:0 0 12px;text-wrap:pretty}
 ul,ol{margin:0 0 12px;padding-inline-start:24px}li{margin-bottom:6px}
 a{color:var(--green)}a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .go{display:inline-flex;align-items:center;min-height:56px;padding:8px 28px 10px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;margin:8px 0 14px}
+#do{background:#fff;border:1px solid #e6e3da;border-radius:24px;padding:22px 20px 14px;margin:14px 0 18px}
+#do label{display:block;font-size:17px;margin:0 0 4px}#do input{width:100%;min-height:52px;font:400 17px/1.4 system-ui,sans-serif;padding:8px 14px;border:1px solid #c9c6bb;border-radius:14px;background:var(--page);color:var(--ink);margin-bottom:14px}
+#do input:focus-visible,#do button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#do button{font:500 18px/1.4 Thmanyah,serif;cursor:pointer;border:0}#do button:disabled{opacity:.5}#do .go{width:100%;justify-content:center;margin:4px 0 8px}
+#do .alt{background:var(--sage);color:var(--ink)}#do .go.bad{background:#a33d36}#do .link{background:none;color:var(--green);min-height:48px;padding:6px 4px;text-decoration:underline}
+#msg{min-height:1.9em;margin:4px 0}#msg.bad{color:#a33d36}#do [hidden]{display:none}#do #done{outline:0}
 [lang=en]{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.7}
 section[lang=en]{border-top:1px solid #dedbd1;margin-top:52px;padding-top:12px}
 section[lang=en] h2{font-size:19px;font-weight:600;margin-top:26px}
@@ -43,9 +49,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer a{padding:8px 0}
 <h2>من التطبيق</h2>
 <p>الإعدادات، ثم الحساب، ثم «حذف الحساب». يُحذف الحساب في الحال.</p>
 <h2>بدون التطبيق</h2>
-<p>رسالة من البريد المسجّل في حسابك نفسه، تطلب فيها حذف الحساب. نحذفه خلال 30 يومًا، ونرسل إليك تأكيدًا.</p>
-<p><a class="go" href="mailto:support@eilafapp.com?subject=%D8%AD%D8%B0%D9%81%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%A5%D9%8A%D9%84%D8%A7%D9%81">طلب حذف الحساب</a></p>
-<p>البريد: <a href="mailto:support@eilafapp.com" dir="ltr">support@eilafapp.com</a></p>
+<p>ادخل بالحساب نفسه هنا، ثم أكّد الحذف. يُحذف الحساب في الحال.</p>
+<div id="do"><section id="in"><form id="form"><label for="mail">البريد الإلكتروني</label><input id="mail" type="email" autocomplete="username" dir="ltr" required><label for="pass">كلمة المرور</label><input id="pass" type="password" autocomplete="current-password" dir="ltr" required><button class="go">دخول</button><button type="button" id="google" class="go alt">الدخول بحساب Google</button><button type="button" id="forgot" class="link">نسيت كلمة المرور؟</button></form></section><section id="sure" hidden><p>حساب <b id="who" dir="ltr"></b> وكل ما فيه سيُحذف، ولا يمكن التراجع عن ذلك.</p><button id="yes" class="go bad">حذف الحساب نهائيًا</button><button id="no" class="link">إلغاء</button></section><section id="done" tabindex="-1" hidden><p>حُذف حسابك وبياناته.</p></section><p id="msg" role="status"></p></div><noscript><p>هذا النموذج يحتاج إلى JavaScript.</p></noscript><script type="module" src="/delete-account/delete.js"></script>
+<p>إن تعذّر الدخول، أرسل من البريد المسجّل في حسابك إلى <a href="mailto:support@eilafapp.com" dir="ltr">support@eilafapp.com</a> واطلب الحذف. نحذفه خلال 30 يومًا.</p>
 <h2>ما يُحذف</h2>
 <ul>
 <li>حسابك وبريدك واسمك وصورتك وملفك ورمز دعوتك.</li>
@@ -66,7 +72,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer a{padding:8px 0}
 <h2>In the app</h2>
 <p>Settings, then Account, then &quot;حذف الحساب&quot; (Delete account). The account is deleted right away.</p>
 <h2>Without the app</h2>
-<p>Email <a href="mailto:support@eilafapp.com" dir="ltr">support@eilafapp.com</a> from the address registered in your account and ask for it to be deleted. We delete it within 30 days and send you a confirmation.</p>
+<p>Sign in with the same account in the form above, then confirm. The account is deleted right away. If you cannot sign in, email <a href="mailto:support@eilafapp.com" dir="ltr">support@eilafapp.com</a> from the address registered in your account and ask for it to be deleted. We delete it within 30 days.</p>
 <h2>What is deleted</h2>
 <ul>
 <li>Your account, email, name, picture, profile and invite code.</li>
